@@ -13,9 +13,9 @@
 #include <string>
 #include <algorithm>
 
-#include "Timestamp.h"
-#include "Profiler.h"
-#include "Math.hpp"
+#include <DUtils/Timestamp.h>
+#include <DUtils/Profiler.h>
+#include <DUtils/Math.hpp>
 
 using namespace DUtils;
 using namespace std;

@@ -8,9 +8,9 @@
  *
  */
 
-#include "LineFile.h"
-#include "DException.h"
-#include "FileModes.h"
+#include <DUtils/LineFile.h>
+#include <DUtils/DException.h>
+#include <DUtils/FileModes.h>
 #include <vector>
 #include <string>
 using namespace std;

@@ -1,5 +1,11 @@
-cmake_minimum_required(VERSION 3.0)
-project(DLib)
+cmake_minimum_required(VERSION 3.10)
+# Set version number
+set(PROJECT_VERSION_MAJOR 0)
+set(PROJECT_VERSION_MINOR 1)
+set(PROJECT_VERSION_PATCH 0)
+
+project(DLib 
+      VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
 
 option(BUILD_DUtils   "Build DUtils (basic c++ functions)." ON)
 option(BUILD_DUtilsCV "Build DUtilsCV (OpenCV functions, requires DUtils)." ON)
@@ -77,29 +83,87 @@ if(WIN32)
   set(LIB_SHARED "STATIC")
 endif(WIN32)
 
-add_library(${PROJECT_NAME} ${LIB_SHARED} ${SRCS})
+add_library(${PROJECT_NAME} 
+            ${LIB_SHARED} 
+            ${SRCS})
+
 target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS})
-target_include_directories(${PROJECT_NAME} PUBLIC include/DUtils include/DUtilsCV include/DVision ${OpenCV_INCLUDE_DIRS})
-set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 11)
+
+#target_include_directories(${PROJECT_NAME} PUBLIC include/DUtils include/DUtilsCV include/DVision ${OpenCV_INCLUDE_DIRS})
+
+# Define include directories for the include library
+target_include_directories(${PROJECT_NAME} PUBLIC
+                          $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/>  # Used during development
+                          $<INSTALL_INTERFACE:${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME}> 
+  ) # Used in installed projects
+
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
+
 if (Boost_FOUND)
   target_link_libraries(${PROJECT_NAME} ${Boost_LIBRARIES})
   target_include_directories(${PROJECT_NAME} PUBLIC ${Boost_INCLUDE_DIRS})
 endif()
 
-configure_file(src/DLib.cmake.in
-  "${PROJECT_BINARY_DIR}/DLibConfig.cmake" @ONLY)
+# Configure installation
+#configure_file(src/DLib.cmake.in
+#  "${PROJECT_BINARY_DIR}/DLibConfig.cmake" @ONLY)
+#
+#install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
+#
+#if(BUILD_DUtils)
+#  install(DIRECTORY include/DUtils DESTINATION ${CMAKE_INSTALL_PREFIX}/#include)
+#endif()
+#
+#if(BUILD_DUtilsCV)
+#  install(DIRECTORY include/DUtilsCV DESTINATION ${CMAKE_INSTALL_PREFIX}/#include)
+#endif()
+#
+#if(BUILD_DVision)
+#  install(DIRECTORY include/DVision DESTINATION ${CMAKE_INSTALL_PREFIX}/#include)
+#endif()
+#
+#install(FILES "${CMAKE_CURRENT_BINARY_DIR}/DLibConfig.cmake"
+#  DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
+#install(FILES "${PROJECT_BINARY_DIR}/DLibConfig.cmake" 
+#  DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/DLib/)
 
-install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
-if(BUILD_DUtils)
-  install(DIRECTORY include/DUtils DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
-endif()
-if(BUILD_DUtilsCV)
-  install(DIRECTORY include/DUtilsCV DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
-endif()
-if(BUILD_DVision)
-  install(DIRECTORY include/DVision DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
-endif()
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/DLibConfig.cmake"
-  DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
-install(FILES "${PROJECT_BINARY_DIR}/DLibConfig.cmake" 
-  DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/DLib/)
+# Install the target and headers
+install(TARGETS ${PROJECT_NAME}
+  EXPORT ${PROJECT_NAME} # Export target to be used by other projects
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+
+# Generate Config + Version files
+include(CMakePackageConfigHelpers)
+
+# Install the exports and config files
+install(EXPORT ${PROJECT_NAME}
+    FILE ${PROJECT_NAME}Target.cmake
+    NAMESPACE ${PROJECT_NAME}::
+    DESTINATION lib/cmake/${PROJECT_NAME}
+)
+
+write_basic_package_version_file(
+  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+  VERSION ${PROJECT_VERSION}
+  COMPATIBILITY AnyNewerVersion)
+
+# ${PROJECT_NAME}Config.cmake.in should usually contain only:
+#   include("${CMAKE_CURRENT_LIST_DIR}/${PROJECT_NAME}Targets.cmake")
+#   # optional: find_dependency(....)
+configure_package_config_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/${PROJECT_NAME}Config.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+  INSTALL_DESTINATION lib/cmake/${PROJECT_NAME})
+
+install(FILES
+  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+  DESTINATION lib/cmake/${PROJECT_NAME})
+
+# Add target export to allow usage of build by other consumer projects
+export(EXPORT ${PROJECT_NAME}
+  FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/${PROJECT_NAME}Target.cmake"
+)

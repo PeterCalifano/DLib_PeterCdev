@@ -15,8 +15,8 @@
 #include <fstream>
 #include <iomanip>
 
-#include "PMVSCamera.h"
-#include "DUtils.h"
+#include <DVision/PMVSCamera.h>
+#include <DUtils/DUtils.h>
 
 using namespace std;
 using namespace DVision::PMVS;

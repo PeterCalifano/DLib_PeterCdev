@@ -13,8 +13,8 @@
 #include <opencv2/core/core.hpp>
 #include <opencv2/highgui/highgui.hpp>
 #include <string>
-#include "IO.h"
-#include "Types.h"
+#include <DUtilsCV/IO.h>
+#include <DUtilsCV/Types.h>
 
 using namespace std;
 using namespace DUtilsCV;

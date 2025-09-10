@@ -8,11 +8,11 @@
  *
  */
 
-#include "DException.h"
-#include "FileModes.h"
-#include "LineFile.h"
-#include "ConfigFile.h"
-#include "StringFunctions.h"
+#include <DUtils/DException.h>
+#include <DUtils/FileModes.h>
+#include <DUtils/LineFile.h>
+#include <DUtils/ConfigFile.h>
+#include <DUtils/StringFunctions.h>
 #include <vector>
 #include <fstream>
 #include <iostream>

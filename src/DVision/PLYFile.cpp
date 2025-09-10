@@ -8,7 +8,7 @@
  *
  */
 
-#include "PLYFile.h"
+#include <DVision/PLYFile.h>
 #include <string>
 #include <vector>
 #include <fstream>

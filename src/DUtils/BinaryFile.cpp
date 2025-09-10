@@ -9,8 +9,8 @@
  *
  */
 
-#include "FileModes.h"
-#include "BinaryFile.h"
+#include <DUtils/FileModes.h>
+#include <DUtils/BinaryFile.h>
 
 #ifdef _WIN32
 #ifndef WIN32

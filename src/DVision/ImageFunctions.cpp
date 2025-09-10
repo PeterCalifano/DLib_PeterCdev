@@ -10,8 +10,8 @@
 
 #include <opencv2/core/core.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
-#include "ImageFunctions.h"
-#include "DUtils.h"
+#include <DVision/ImageFunctions.h>
+#include <DUtils/DUtils.h>
 
 using namespace DVision;
 

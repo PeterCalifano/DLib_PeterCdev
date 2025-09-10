@@ -38,22 +38,22 @@ namespace DUtils
 }
 
 // Exception
-#include "DException.h"
+#include <DUtils/DException.h>
 
 // Files
-#include "FileModes.h"
-#include "LineFile.h"
+#include <DUtils/FileModes.h>
+#include <DUtils/LineFile.h>
 #include "BinaryFile.h"
-#include "FileFunctions.h"
-#include "ConfigFile.h"
+#include <DUtils/FileFunctions.h>
+#include <DUtils/ConfigFile.h>
 
 // Timestamp
-#include "Timestamp.h"
-#include "TimeManager.h"
+#include <DUtils/Timestamp.h>
+#include <DUtils/TimeManager.h>
 #include "Profiler.h"
 
 // Random numbers
-#include "Random.h"
+#include <DUtils/Random.h>
 
 // Math
 #include "Math.hpp"
@@ -62,7 +62,7 @@ namespace DUtils
 #include "STL.h"
 
 // Strings
-#include "StringFunctions.h"
+#include <DUtils/StringFunctions.h>
 
 // LUTs
 #include "LUT.h"

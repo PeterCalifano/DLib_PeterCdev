@@ -14,7 +14,7 @@
 #include <sstream>
 #include <iomanip>
 #include <opencv2/core/core.hpp>
-#include "BundleCamera.h"
+#include <DVision/BundleCamera.h>
 
 using namespace DVision::Bundle;
 using namespace std;

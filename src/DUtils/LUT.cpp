@@ -8,7 +8,7 @@
  *
  */
 
-#include "LUT.h"
+#include <DUtils/LUT.h>
 
 int DUtils::LUT::ones8bits[256] = 
 {

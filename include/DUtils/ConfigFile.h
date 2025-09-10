@@ -37,10 +37,10 @@
 #ifndef __D_CONFIG_FILE__
 #define __D_CONFIG_FILE__
 
-#include "DException.h"
-#include "FileModes.h"
-#include "LineFile.h"
-#include "StringFunctions.h"
+#include <DUtils/DException.h>
+#include <DUtils/FileModes.h>
+#include <DUtils/LineFile.h>
+#include <DUtils/StringFunctions.h>
 #include <map>
 #include <set>
 #include <fstream>

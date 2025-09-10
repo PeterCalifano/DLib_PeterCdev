@@ -13,8 +13,8 @@
 #ifndef __D_BINARY_FILE__
 #define __D_BINARY_FILE__
 
-#include "DException.h"
-#include "FileModes.h"
+#include <DUtils/DException.h>
+#include <DUtils/FileModes.h>
 #include <fstream>
 
 namespace DUtils {

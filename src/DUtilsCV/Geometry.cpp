@@ -9,8 +9,8 @@
  */
 
 #include <opencv2/core/core.hpp>
-#include "Geometry.h"
-#include "Types.h"
+#include <DUtilsCV/Geometry.h>
+#include <DUtilsCV/Types.h>
 
 using namespace DUtilsCV;
 

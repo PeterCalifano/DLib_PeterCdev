@@ -17,7 +17,7 @@
 #include <string>
 #include <sstream>
 #include <algorithm>
-#include "GUI.h"
+#include <DUtilsCV/GUI.h>
 
 #include <iostream>
 

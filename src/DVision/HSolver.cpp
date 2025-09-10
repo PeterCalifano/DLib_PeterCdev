@@ -11,10 +11,10 @@
 #include <vector>
 #include <cmath>
 #include <opencv2/core/core.hpp>
-#include "HSolver.h"
+#include <DVision/HSolver.h>
 
-#include "DUtils.h"
-#include "DUtilsCV.h"
+#include <DUtils/DUtils.h>
+#include <DUtilsCV/DUtilsCV.h>
 
 using namespace std;
 using namespace DUtils;

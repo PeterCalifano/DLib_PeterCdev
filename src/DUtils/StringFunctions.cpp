@@ -9,7 +9,7 @@
 
 #include <string>
 #include <vector>
-#include "StringFunctions.h"
+#include <DUtils/StringFunctions.h>
 
 using namespace std;
 using namespace DUtils;

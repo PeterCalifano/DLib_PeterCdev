@@ -10,7 +10,7 @@
 
 #include <opencv2/core/core.hpp>
 #include <string>
-#include "Types.h"
+#include <DUtilsCV/Types.h>
 
 using namespace DUtilsCV;
 

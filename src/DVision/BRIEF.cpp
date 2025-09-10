@@ -10,8 +10,8 @@
  *
  */
 
-#include "BRIEF.h"
-#include "DUtils.h"
+#include <DVision/BRIEF.h>
+#include <DUtils/DUtils.h>
 #include <boost/dynamic_bitset.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
 #include <vector>

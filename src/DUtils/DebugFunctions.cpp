@@ -12,7 +12,7 @@
 #include <sstream>
 #include <iomanip>
 
-#include "DebugFunctions.h"
+#include <DUtils/DebugFunctions.h>
 
 using namespace std;
 using namespace DUtils;

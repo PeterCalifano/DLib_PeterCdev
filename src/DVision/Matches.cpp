@@ -13,9 +13,9 @@
 #include <string>
 #include <opencv2/core/core.hpp>
 #include <opencv2/highgui/highgui.hpp>
-#include "Matches.h"
+#include <DVision/Matches.h>
 
-#include "DUtilsCV.h" // defines macros CVXX
+#include <DUtilsCV/DUtilsCV.h> // defines macros CVXX
 
 
 // ---------------------------------------------------------------------------

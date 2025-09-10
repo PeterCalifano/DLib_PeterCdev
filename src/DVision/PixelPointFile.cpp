@@ -10,8 +10,8 @@
 
 #include <vector>
 #include <fstream>
-#include "PixelPointFile.h"
-#include "DUtils.h"
+#include <DVision/PixelPointFile.h>
+#include <DUtils/DUtils.h>
 
 using namespace std;
 using namespace DVision;
