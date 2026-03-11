@@ -110,22 +110,18 @@ endif()
 #
 #install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
 #
-#if(BUILD_DUtils)
-#  install(DIRECTORY include/DUtils DESTINATION ${CMAKE_INSTALL_PREFIX}/#include)
-#endif()
-#
-#if(BUILD_DUtilsCV)
-#  install(DIRECTORY include/DUtilsCV DESTINATION ${CMAKE_INSTALL_PREFIX}/#include)
-#endif()
-#
-#if(BUILD_DVision)
-#  install(DIRECTORY include/DVision DESTINATION ${CMAKE_INSTALL_PREFIX}/#include)
-#endif()
-#
-#install(FILES "${CMAKE_CURRENT_BINARY_DIR}/DLibConfig.cmake"
-#  DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
-#install(FILES "${PROJECT_BINARY_DIR}/DLibConfig.cmake" 
-#  DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/DLib/)
+if(BUILD_DUtils)
+  install(DIRECTORY include/DUtils DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
+endif()
+
+if(BUILD_DUtilsCV)
+  install(DIRECTORY include/DUtilsCV DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
+endif()
+
+if(BUILD_DVision)
+  install(DIRECTORY include/DVision DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
+endif()
+
 
 # Install the target and headers
 install(TARGETS ${PROJECT_NAME}
@@ -150,9 +146,6 @@ write_basic_package_version_file(
   VERSION ${PROJECT_VERSION}
   COMPATIBILITY AnyNewerVersion)
 
-# ${PROJECT_NAME}Config.cmake.in should usually contain only:
-#   include("${CMAKE_CURRENT_LIST_DIR}/${PROJECT_NAME}Targets.cmake")
-#   # optional: find_dependency(....)
 configure_package_config_file(
   "${CMAKE_CURRENT_SOURCE_DIR}/src/${PROJECT_NAME}Config.cmake.in"
   "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
