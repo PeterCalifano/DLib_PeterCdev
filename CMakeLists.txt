@@ -1,162 +1,155 @@
-cmake_minimum_required(VERSION 3.10)
-# Set version number
-set(PROJECT_VERSION_MAJOR 0)
-set(PROJECT_VERSION_MINOR 1)
-set(PROJECT_VERSION_PATCH 0)
+cmake_minimum_required(VERSION 3.15 FATAL_ERROR)
 
-project(DLib 
-      VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
+project(DLib VERSION 0.1.0 LANGUAGES CXX)
 
-option(BUILD_DUtils   "Build DUtils (basic c++ functions)." ON)
-option(BUILD_DUtilsCV "Build DUtilsCV (OpenCV functions, requires DUtils)." ON)
-option(BUILD_DVision  "Build DVision (computer vision functions, requires DUtilsCV)." ON)
+include(GNUInstallDirs)
 
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
-  set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build." FORCE)
-  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release"
-    "MinSizeRel" "RelWithDebInfo")
+set(BUILD_AS_MAIN_PROJECT ON)
+if(NOT CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+  set(BUILD_AS_MAIN_PROJECT OFF)
 endif()
 
-if(MSVC)
-  add_compile_options(/W4)
-else()
-  add_compile_options(-Wall -Wextra -Wpedantic)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE "RelWithDebInfo" CACHE STRING "Build type" FORCE)
 endif()
 
-if(BUILD_DUtils)
-  set(HDRS include/DUtils/
-    include/DUtils/BinaryFile.h      include/DUtils/DUtils.h          include/DUtils/FileModes.h       include/DUtils/Math.hpp          
-    include/DUtils/STL.h             include/DUtils/Timestamp.h
-    include/DUtils/ConfigFile.h      include/DUtils/DebugFunctions.h  include/DUtils/LUT.h             include/DUtils/Profiler.h        
-    include/DUtils/StringFunctions.h include/DUtils/dirent_win.h
-    include/DUtils/DException.h      include/DUtils/FileFunctions.h   include/DUtils/LineFile.h        include/DUtils/Random.h          
-    include/DUtils/TimeManager.h)
-  set(SRCS 
-    src/DUtils/BinaryFile.cpp      src/DUtils/DebugFunctions.cpp  src/DUtils/LUT.cpp             src/DUtils/Profiler.cpp        
-    src/DUtils/StringFunctions.cpp src/DUtils/Timestamp.cpp
-    src/DUtils/ConfigFile.cpp      src/DUtils/FileFunctions.cpp   src/DUtils/LineFile.cpp        src/DUtils/Random.cpp          
-    src/DUtils/TimeManager.cpp)
-endif(BUILD_DUtils)
+find_package(OpenCV 4.2 REQUIRED)
+find_package(Boost QUIET)
 
-if(BUILD_DUtilsCV)  
-  set(HDRS 
-    include/DUtilsCV/CvVersion.h       include/DUtilsCV/Drawing.h         include/DUtilsCV/Geometry.h        include/DUtilsCV/Mat.h             
+set(HDRS
+    include/DUtils/BinaryFile.h
+    include/DUtils/ConfigFile.h
+    include/DUtils/DebugFunctions.h
+    include/DUtils/DException.h
+    include/DUtils/DUtils.h
+    include/DUtils/FileFunctions.h
+    include/DUtils/FileModes.h
+    include/DUtils/LUT.h
+    include/DUtils/LineFile.h
+    include/DUtils/Math.hpp
+    include/DUtils/Profiler.h
+    include/DUtils/Random.h
+    include/DUtils/STL.h
+    include/DUtils/StringFunctions.h
+    include/DUtils/TimeManager.h
+    include/DUtils/Timestamp.h
+    include/DUtils/dirent_win.h
+    include/DUtilsCV/Drawing.h
+    include/DUtilsCV/DUtilsCV.h
+    include/DUtilsCV/GUI.h
+    include/DUtilsCV/Geometry.h
+    include/DUtilsCV/IO.h
+    include/DUtilsCV/Mat.h
+    include/DUtilsCV/Transformations.h
     include/DUtilsCV/Types.h
-    include/DUtilsCV/DUtilsCV.h        include/DUtilsCV/GUI.h             include/DUtilsCV/IO.h              include/DUtilsCV/Transformations.h
-    ${HRDS})
-  set(SRCS 
-    src/DUtilsCV/Drawing.cpp         src/DUtilsCV/Geometry.cpp        src/DUtilsCV/Mat.cpp             src/DUtilsCV/Types.cpp
-    src/DUtilsCV/GUI.cpp             src/DUtilsCV/IO.cpp              src/DUtilsCV/Transformations.cpp
-    ${SRCS})
-endif(BUILD_DUtilsCV)
+    include/DVision/BRIEF256.h
+    include/DVision/BundleCamera.h
+    include/DVision/DVision.h
+    include/DVision/FSolver.h
+    include/DVision/HSolver.h
+    include/DVision/ImageFunctions.h
+    include/DVision/Matches.h
+    include/DVision/PMVSCamera.h
+    include/DVision/PatchFile.h
+    include/DVision/PLYFile.h
+    include/DVision/PixelPointFile.h)
 
-if(BUILD_DVision)
-  set(HDRS
-    include/DVision/DVision.h        include/DVision/HSolver.h        include/DVision/Matches.h
-    include/DVision/PMVSCamera.h     include/DVision/PixelPointFile.h
-    include/DVision/BundleCamera.h   include/DVision/FSolver.h        include/DVision/ImageFunctions.h include/DVision/PLYFile.h        
-    include/DVision/PatchFile.h      include/DVision/BRIEF256.h
-    ${HDRS})
-  set(SRCS
-    src/DVision/FSolver.cpp        src/DVision/ImageFunctions.cpp src/DVision/PLYFile.cpp
+set(SRCS
+    src/DUtils/BinaryFile.cpp
+    src/DUtils/ConfigFile.cpp
+    src/DUtils/DebugFunctions.cpp
+    src/DUtils/FileFunctions.cpp
+    src/DUtils/LUT.cpp
+    src/DUtils/LineFile.cpp
+    src/DUtils/Profiler.cpp
+    src/DUtils/Random.cpp
+    src/DUtils/StringFunctions.cpp
+    src/DUtils/TimeManager.cpp
+    src/DUtils/Timestamp.cpp
+    src/DUtilsCV/Drawing.cpp
+    src/DUtilsCV/GUI.cpp
+    src/DUtilsCV/Geometry.cpp
+    src/DUtilsCV/IO.cpp
+    src/DUtilsCV/Mat.cpp
+    src/DUtilsCV/Transformations.cpp
+    src/DUtilsCV/Types.cpp
+    src/DVision/BundleCamera.cpp
+    src/DVision/FSolver.cpp
+    src/DVision/HSolver.cpp
+    src/DVision/ImageFunctions.cpp
+    src/DVision/Matches.cpp
+    src/DVision/PMVSCamera.cpp
     src/DVision/PatchFile.cpp
-    src/DVision/BundleCamera.cpp   src/DVision/HSolver.cpp        src/DVision/Matches.cpp        src/DVision/PMVSCamera.cpp     
     src/DVision/PixelPointFile.cpp
-    ${SRCS})
+    src/DVision/PLYFile.cpp)
 
-  find_package(Boost QUIET)  # For dynamic_bitset
-  if (Boost_FOUND)
-    set(HDRS include/DVision/BRIEF.h ${HDRS})
-    set(SRCS src/DVision/BRIEF.cpp ${SRCS})
-  else()
-    message(WARNING "Boost not found. BRIEF class wit dynamic bitset length will not be built. You can use BRIEF256 class with fixed bitset length.")
-  endif(Boost_FOUND)
-endif(BUILD_DVision)
+if(Boost_FOUND)
+  list(APPEND HDRS include/DVision/BRIEF.h)
+  list(APPEND SRCS src/DVision/BRIEF.cpp)
+endif()
 
+if(BUILD_SHARED_LIBS)
+  set(DLIB_LIBRARY_KIND SHARED)
+else()
+  set(DLIB_LIBRARY_KIND STATIC)
+endif()
 
-if(BUILD_DUtilsCV OR BUILD_DVision)
-  find_package(OpenCV REQUIRED)
-endif(BUILD_DUtilsCV OR BUILD_DVision)
-
-set(LIB_SHARED "SHARED")
-if(WIN32)
-  set(LIB_SHARED "STATIC")
-endif(WIN32)
-
-add_library(${PROJECT_NAME} 
-            ${LIB_SHARED} 
-            ${SRCS})
-
-target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS})
-
-#target_include_directories(${PROJECT_NAME} PUBLIC include/DUtils include/DUtilsCV include/DVision ${OpenCV_INCLUDE_DIRS})
-
-# Define include directories for the include library
+add_library(${PROJECT_NAME} ${DLIB_LIBRARY_KIND} ${SRCS} ${HDRS})
+set_target_properties(${PROJECT_NAME} PROPERTIES
+                      CXX_STANDARD 17
+                      CXX_STANDARD_REQUIRED ON
+                      CXX_EXTENSIONS OFF
+                      POSITION_INDEPENDENT_CODE ON)
+if(NOT TARGET ${PROJECT_NAME}::${PROJECT_NAME})
+  add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
+endif()
 target_include_directories(${PROJECT_NAME} PUBLIC
-                          $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/>  # Used during development
-                          $<INSTALL_INTERFACE:${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME}> 
-  ) # Used in installed projects
+                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+                           $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}>)
+target_include_directories(${PROJECT_NAME} PUBLIC ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PUBLIC ${OpenCV_LIBS})
 
-set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
-
-if (Boost_FOUND)
-  target_link_libraries(${PROJECT_NAME} ${Boost_LIBRARIES})
+if(Boost_FOUND)
   target_include_directories(${PROJECT_NAME} PUBLIC ${Boost_INCLUDE_DIRS})
+  target_link_libraries(${PROJECT_NAME} PUBLIC ${Boost_LIBRARIES})
 endif()
 
-# Configure installation
-#configure_file(src/DLib.cmake.in
-#  "${PROJECT_BINARY_DIR}/DLibConfig.cmake" @ONLY)
-#
-#install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
-#
-if(BUILD_DUtils)
-  install(DIRECTORY include/DUtils DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
-endif()
-
-if(BUILD_DUtilsCV)
-  install(DIRECTORY include/DUtilsCV DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
-endif()
-
-if(BUILD_DVision)
-  install(DIRECTORY include/DVision DESTINATION ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME})
-endif()
-
-
-# Install the target and headers
-install(TARGETS ${PROJECT_NAME}
-  EXPORT ${PROJECT_NAME} # Export target to be used by other projects
-  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-  INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-
-# Generate Config + Version files
 include(CMakePackageConfigHelpers)
 
-# Install the exports and config files
+set(EXPORT_TARGET_DEPS OpenCV)
+if(Boost_FOUND)
+  list(APPEND EXPORT_TARGET_DEPS Boost)
+endif()
+
+install(TARGETS ${PROJECT_NAME}
+        EXPORT ${PROJECT_NAME}
+        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(DIRECTORY include/DUtils DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME})
+install(DIRECTORY include/DUtilsCV DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME})
+install(DIRECTORY include/DVision DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME})
+
 install(EXPORT ${PROJECT_NAME}
-    FILE ${PROJECT_NAME}Target.cmake
-    NAMESPACE ${PROJECT_NAME}::
-    DESTINATION lib/cmake/${PROJECT_NAME}
-)
+        FILE ${PROJECT_NAME}Target.cmake
+        NAMESPACE ${PROJECT_NAME}::
+        DESTINATION lib/cmake/${PROJECT_NAME})
 
 write_basic_package_version_file(
-  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
-  VERSION ${PROJECT_VERSION}
-  COMPATIBILITY AnyNewerVersion)
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY AnyNewerVersion)
 
 configure_package_config_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/${PROJECT_NAME}Config.cmake.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
-  INSTALL_DESTINATION lib/cmake/${PROJECT_NAME})
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/${PROJECT_NAME}Config.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+    INSTALL_DESTINATION lib/cmake/${PROJECT_NAME})
 
 install(FILES
-  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
-  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
-  DESTINATION lib/cmake/${PROJECT_NAME})
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+    DESTINATION lib/cmake/${PROJECT_NAME})
 
-# Add target export to allow usage of build by other consumer projects
 export(EXPORT ${PROJECT_NAME}
-  FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/${PROJECT_NAME}Target.cmake"
-)
+       FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/${PROJECT_NAME}Target.cmake")
