@@ -54,11 +54,11 @@ public:
    * @param min_points min number of required inliers
    * @param status (out) vector s.t. status[i] == 1 if i-th point 
    *   is an inlier, 0 otherwise
-   * @param computeF (default: true) if false, the final F is not computed and
+   * @param computeF (default: true) if false, the final TFeature is not computed and
    *   an arbitrary non-empty 3x3 matrix is returned (it saves a svd operation)
    * @param probability RANSAC success probability
    * @param max_its maximum number of RANSAC iterations 
-   * @return F s.t. P1' * F * P2 == 0, or empty
+   * @return TFeature s.t. P1' * TFeature * P2 == 0, or empty
    */
   cv::Mat findFundamentalMat(const cv::Mat &P1, const cv::Mat &P2,
     double reprojection_error, int min_points = 9, 
@@ -90,7 +90,7 @@ protected:
   void normalizePoints(const cv::Mat &P, cv::Mat &Q) const;
   
   /**
-   * Computes F from correspondences Q1(:,i_cols), Q2(:,i_cols)
+   * Computes TFeature from correspondences Q1(:,i_cols), Q2(:,i_cols)
    * @param Qc1 3xN normalized 
    * @param Qc2 3xN normalized
    * @param i_cols # >= 9
